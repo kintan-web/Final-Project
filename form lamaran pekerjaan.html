@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Lamaran Pekerjaan Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:'Poppins',sans-serif;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:30px;
+background:
+linear-gradient(135deg,rgba(79,70,229,.9),rgba(168,85,247,.85)),
+url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1400&q=80');
+background-size:cover;
+background-position:center;
+}
+.card{
+width:100%;
+max-width:620px;
+background:rgba(255,255,255,.92);
+backdrop-filter:blur(14px);
+border-radius:28px;
+padding:36px;
+box-shadow:0 25px 60px rgba(0,0,0,.18);
+}
+.badge{
+display:inline-block;
+padding:8px 14px;
+border-radius:999px;
+background:#eef2ff;
+color:#4f46e5;
+font-size:12px;
+font-weight:600;
+margin-bottom:14px;
+}
+h1{
+font-size:32px;
+color:#1f2937;
+margin-bottom:8px;
+}
+.subtitle{
+color:#6b7280;
+margin-bottom:28px;
+line-height:1.6;
+}
+.group{margin-bottom:20px}
+label{
+display:block;
+font-weight:600;
+margin-bottom:8px;
+color:#374151;
+}
+.upload, textarea{
+width:100%;
+border:2px dashed #d1d5db;
+border-radius:16px;
+padding:16px;
+background:#fafafa;
+transition:.3s;
+}
+.upload:hover, textarea:focus{
+border-color:#6366f1;
+background:#fff;
+outline:none;
+}
+textarea{
+min-height:140px;
+resize:vertical;
+border-style:solid;
+}
+.row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:16px;
+}
+button{
+width:100%;
+padding:16px;
+border:none;
+border-radius:16px;
+font-size:16px;
+font-weight:700;
+color:#fff;
+cursor:pointer;
+background:linear-gradient(135deg,#4f46e5,#a855f7);
+box-shadow:0 12px 30px rgba(99,102,241,.35);
+transition:.25s;
+}
+button:hover{
+transform:translateY(-3px);
+}
+.info{
+display:flex;
+gap:12px;
+background:#f8fafc;
+padding:14px;
+border-radius:14px;
+margin-bottom:24px;
+font-size:13px;
+color:#64748b;
+}
+@media(max-width:640px){
+.row{grid-template-columns:1fr}
+.card{padding:24px}
+h1{font-size:26px}
+}
+</style>
+</head>
+<body>
+<form class="card">
+<div class="badge">✨ Karier Impian Anda Dimulai Di Sini</div>
+<h1>Lamar Pekerjaan</h1>
+<p class="subtitle">Lengkapi data berikut untuk membantu tim rekrutmen mengenal potensi terbaik Anda.</p>
+
+<div class="info">
+📄 Pastikan CV dan portfolio terbaru agar peluang Anda semakin besar.
+</div>
+
+<div class="row">
+<div class="group">
+<label>Upload CV (PDF)</label>
+<input class="upload" type="file" accept=".pdf">
+</div>
+
+<div class="group">
+<label>Upload Portfolio</label>
+<input class="upload" type="file">
+</div>
+</div>
+
+<div class="group">
+<label>Cover Letter</label>
+<textarea placeholder="Ceritakan pengalaman, keahlian, dan alasan Anda tertarik bergabung dengan perusahaan kami..."></textarea>
+</div>
+
+<button type="submit">🚀 Kirim Lamaran Sekarang</button>
+</form>
+</body>
+</html>

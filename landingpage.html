@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerConnect</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Navbar -->
+        <nav>
+
+            <div class="logo">
+                SkillBridge
+            </div>
+
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="http://127.0.0.1:3000/LANDING/about.html?vscode-livepreview=true">About</a></li>
+            </ul>
+            <a href="http://127.0.0.1:3000/LANDING/masuk.html?vscode-livepreview=true">
+                <button class="login-btn">Login</button>
+            </a>
+        </nav>
+
+        <!-- Hero -->
+        <section class="hero">
+
+            <div class="hero-left">
+
+                <h1>
+                    Temukan Magang <br>
+                    Impianmu Disini!
+                </h1>
+
+                <div class="search-box">
+
+                    <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Cari lowongan...">
+
+                    <button onclick="cariLowongan()">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="hero-right">
+
+                <img
+                src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png"
+                alt="student">
+
+            </div>
+
+        </section>
+
+        <!-- Statistik -->
+
+        <section class="stats">
+
+            <div class="card">
+
+                <i class="fa-solid fa-building"></i>
+
+                <h2 id="companyCounter">0</h2>
+
+                <p>Perusahaan</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-users"></i>
+
+                <h2 id="studentCounter">0</h2>
+
+                <p>Mahasiswa</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-briefcase"></i>
+
+                <h2 id="jobCounter">0</h2>
+
+                <p>Lowongan</p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

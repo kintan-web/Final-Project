@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cari Lowongan Pekerjaan & Freelance</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* === 1. PENGATURAN UMUM === */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Font modern */
+            background-color: #f4f7f6; /* Warna background utama sedikit abu-abu */
+            overflow-x: hidden; /* Mencegah scroll ke samping/horizontal */
+        }
+
+        /* === 2. PENGATURAN LAYOUT UTAMA (FLEXBOX) === */
+        /* #wrapper adalah bungkus paling luar untuk membagi layar jadi Kiri (Sidebar) dan Kanan (Konten) */
+        #wrapper {
+            display: flex; /* Menggunakan Flexbox untuk mensejajarkan elemen ke samping */
+            min-height: 100vh; /* Tinggi minimal sama dengan tinggi layar (100 Viewport Height) */
+        }
+
+        /* === 3. STYLING SIDEBAR (KIRI) === */
+        #sidebar {
+            width: 250px; /* Lebar sidebar tetap 250px */
+            background-color: #1e1e2d; /* Warna background gelap */
+            color: #ffffff;
+            display: flex;
+            flex-direction: column; /* Menyusun menu dari atas ke bawah */
+            flex-shrink: 0; /* Mencegah sidebar mengecil saat layar sempit */
+        }
+
+        /* Judul aplikasi di atas sidebar */
+        .sidebar-brand {
+            padding: 1.5rem 1.5rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #fff;
+            text-align: left;
+        }
+
+        /* Pembungkus list menu */
+        .sidebar-nav {
+            list-style: none; /* Menghilangkan titik (bullet) bawaan list HTML */
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 5px; /* Jarak antar menu */
+            padding: 0 10px;
+        }
+
+        /* Link/Teks Menu di sidebar */
+        .sidebar-nav .nav-link {
+            color: #a1a5b7; /* Warna teks agak abu-abu */
+            padding: 0.8rem 1rem;
+            border-radius: 8px; /* Sudut menu agak melengkung */
+            display: flex;
+            align-items: center;
+            gap: 15px; /* Jarak antara icon dan teks menu */
+            transition: all 0.3s; /* Efek transisi halus saat di-hover */
+            text-decoration: none; /* Menghilangkan garis bawah bawaan link */
+        }
+
+        /* Efek saat mouse diarahkan ke menu (Hover) */
+        .sidebar-nav .nav-link:hover {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.05); /* Background sedikit terang */
+        }
+
+        /* Styling khusus untuk menu yang sedang aktif diklik */
+        .sidebar-nav .nav-link.active {
+            color: #ffffff;
+            background-color: #2b2b40;
+            font-weight: 500;
+        }
+
+        /* Styling khusus tombol logout saat di-hover */
+        .sidebar-nav .nav-link.text-danger:hover {
+            background-color: rgba(220, 53, 69, 0.1);
+        }
+
+        /* Mengatur lebar seragam untuk icon agar teksnya rata pinggir */
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* === 4. STYLING KONTEN UTAMA (KANAN) === */
+        #page-content {
+            flex-grow: 1; /* Mengambil sisa ruang layar yang tidak dipakai sidebar */
+            padding: 2rem; /* Jarak dari pinggir (kiri, kanan, atas, bawah) */
+            background-color: #f5f6fa;
+            width: 100%;
+        }
+
+        /* Baris judul dan foto profil di paling atas konten */
+        .top-header {
+            display: flex;
+            justify-content: space-between; /* Judul di kiri mentok, Profil di kanan mentok */
+            align-items: center; /* Menyelaraskan tinggi secara vertikal */
+            margin-bottom: 2rem;
+        }
+
+        /* Foto profil bulat */
+        .profile-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%; /* Membuat gambar jadi bulat */
+            object-fit: cover; /* Biar gambar gak gepeng kalau resolusinya beda */
+            border: 2px solid #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* === 5. STYLING CARD LOWONGAN (BUATAN ABANG) === */
+        .job-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border-radius: 12px;
+        }
+
+        /* Efek card sedikit naik dan ada bayangan saat di-hover */
+        .job-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important;
+        }
+
+        /* Logo perusahaan di dalam card */
+        .company-logo {
+            width: 55px;
+            height: 55px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #eee;
+        }
+
+        /* Kustomisasi badge (label) biar ada jarak yang pas */
+        .badge {
+            padding: 0.5em 0.8em;
+            font-weight: 500;
+        }
+
+        /* Kustomisasi scrollbar pada menu filter pinggir (Offcanvas) biar lebih rapi */
+        .offcanvas-body::-webkit-scrollbar {
+            width: 6px;
+        }
+        .offcanvas-body::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="wrapper">
+        <div id="sidebar">
+            <div class="sidebar-brand mb-3">
+                CareerConnect AI
+            </div>
+            
+            <ul class="sidebar-nav flex-grow-1">
+                <li class="nav-item">
+                    <a href="http://127.0.0.1:3000/LANDING/dhasboard.html?vscode-livepreview=true" class="nav-link">
+                        <i class="fas fa-th-large nav-icon"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="far fa-user nav-icon"></i> Profil
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">
+                        <i class="fas fa-search nav-icon"></i> Cari Lowongan
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="far fa-bookmark nav-icon"></i> Bookmark
+                    </a>
+                </li>
+                
+            </ul>
+            
+            <ul class="sidebar-nav mb-4">
+                <li class="nav-item">
+                    <a href="http://127.0.0.1:3000/LANDING/landingpage.html?vscode-livepreview=true" class="nav-link text-danger">
+                        <i class="fas fa-sign-out-alt nav-icon"></i> Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div id="page-content">
+            
+            <div class="top-header">
+                <h2 class="fw-bold mb-0">Cari Lowongan 🔍</h2>
+                <img src="https://ui-avatars.com/api/?name=Mahasiswa&background=random" alt="Profile" class="profile-img">
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="input-group shadow-sm rounded-3">
+                        <button class="btn btn-primary px-4" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterOffcanvas">
+                            <i class="fas fa-filter me-2"></i>Filter
+                        </button>
+                        
+                        <input type="text" id="searchInput" class="form-control py-2" placeholder="Cari posisi freelance, perusahaan...">
+                        
+                        <button class="btn btn-dark px-4" type="button" id="btnSearch">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12" id="job-container">
+                    </div>
+            </div>
+
+        </div>
+        </div>
+
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="filterOffcanvas" aria-labelledby="filterOffcanvasLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold" id="filterOffcanvasLabel">
+                <i class="fas fa-filter me-2 text-primary"></i> Filter Pencarian
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <form id="form-filter">
+                
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Jenis Pekerjaan</label>
+                    <select class="form-select" id="filterJenis">
+                        <option value="semua" selected>Semua Jenis</option>
+                        <option value="fulltime">Full-Time</option>
+                        <option value="freelance">Freelance</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Lokasi</label>
+                    <select class="form-select" id="filterLokasi">
+                        <option value="semua" selected>Semua Lokasi</option>
+                        <option value="yogyakarta">Yogyakarta</option>
+                        <option value="jakarta">Jakarta</option>
+                        <option value="bandung">Bandung</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Tipe Kerja</label>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input tipe-kerja" type="checkbox" value="remote" id="tipeRemote">
+                        <label class="form-check-label" for="tipeRemote">Remote</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input tipe-kerja" type="checkbox" value="hybrid" id="tipeHybrid">
+                        <label class="form-check-label" for="tipeHybrid">Hybrid</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input tipe-kerja" type="checkbox" value="onsite" id="tipeOnsite">
+                        <label class="form-check-label" for="tipeOnsite">On Site</label>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Ekspektasi Gaji (Rp)</label>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <input type="number" class="form-control" id="filterGajiMin" placeholder="Min">
+                        </div>
+                        <div class="col-6">
+                            <input type="number" class="form-control" id="filterGajiMax" placeholder="Max">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid mt-5">
+                    <button type="submit" class="btn btn-primary py-2">Terapkan Filter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // 1. Data Mentah (Dummy Database)
+        // Kumpulan data lowongan yang disimpan dalam bentuk Array of Objects
+        const dataLowongan = [
+            {
+                id: 1,
+                posisi: "Front-End Developer",
+                perusahaan: "PT ABC Teknologi",
+                lokasi: "yogyakarta",
+                lokasiLabel: "Yogyakarta",
+                tipe: "remote",
+                jenis: "freelance",
+                gaji: 3000000,
+                logo: "https://ui-avatars.com/api/?name=ABC+Teknologi&background=0D8ABC&color=fff&size=128"
+            },
+            {
+                id: 2,
+                posisi: "UI/UX Designer",
+                perusahaan: "PT XYZ Digital",
+                lokasi: "jakarta",
+                lokasiLabel: "Jakarta",
+                tipe: "hybrid",
+                jenis: "freelance",
+                gaji: 4500000,
+                logo: "https://ui-avatars.com/api/?name=XYZ+Digital&background=198754&color=fff&size=128"
+            },
+            {
+                id: 3,
+                posisi: "Junior Web Developer",
+                perusahaan: "TechNusa",
+                lokasi: "bandung",
+                lokasiLabel: "Bandung",
+                tipe: "onsite",
+                jenis: "fulltime",
+                gaji: 5000000,
+                logo: "https://ui-avatars.com/api/?name=Tech+Nusa&background=dc3545&color=fff&size=128"
+            },
+            {
+                id: 4,
+                posisi: "Database Administrator",
+                perusahaan: "DataWorks ID",
+                lokasi: "yogyakarta",
+                lokasiLabel: "Yogyakarta",
+                tipe: "onsite",
+                jenis: "fulltime",
+                gaji: 4500000,
+                logo: "https://ui-avatars.com/api/?name=Data+Works&background=6f42c1&color=fff&size=128"
+            }
+        ];
+
+        // 2. Fungsi Bantuan (Helper Functions)
+        
+        // Fungsi untuk mengubah angka (contoh: 3000000) menjadi format Rupiah (Rp 3.000.000)
+        const formatRupiah = (angka) => {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+        };
+
+        // Fungsi untuk menentukan warna badge (label) berdasarkan tipe kerja
+        const getTipeBadgeClass = (tipe) => {
+            if (tipe === 'remote') return 'bg-info bg-opacity-10 text-info border-info'; // Biru untuk remote
+            if (tipe === 'hybrid') return 'bg-warning bg-opacity-10 text-warning border-warning'; // Kuning untuk hybrid
+            return 'bg-danger bg-opacity-10 text-danger border-danger'; // Merah untuk onsite
+        };
+
+        // Fungsi untuk menentukan icon yang sesuai dengan tipe kerja
+        const getTipeIcon = (tipe) => {
+            if (tipe === 'remote') return 'fa-laptop-house';
+            if (tipe === 'hybrid') return 'fa-building';
+            return 'fa-city';
+        };
+
+
+        // 3. Fungsi Inti: Menampilkan Data ke HTML (Render)
+        const renderLowongan = (data) => {
+            // Ambil elemen div pembungkus utama berdasarkan ID
+            const container = document.getElementById('job-container');
+            container.innerHTML = ''; // Kosongkan isi HTML sebelumnya setiap kali fungsi ini dipanggil
+
+            // Jika hasil filter kosong (tidak ada data yang cocok)
+            if (data.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-5 text-muted bg-white rounded-3 shadow-sm">
+                        <i class="fas fa-box-open fa-3x mb-3"></i>
+                        <h5>Yah, lowongan tidak ditemukan.</h5>
+                        <p>Coba ubah filter pencarianmu.</p>
+                    </div>
+                `;
+                return; // Stop eksekusi fungsi disini
+            }
+
+            // Lakukan perulangan (looping) untuk setiap data di dalam array 'data'
+            data.forEach(job => {
+                const badgeClass = getTipeBadgeClass(job.tipe);
+                const iconTipe = getTipeIcon(job.tipe);
+                // Mengubah huruf pertama tipe kerja jadi kapital (contoh: 'remote' jadi 'Remote')
+                const tipeLabel = job.tipe.charAt(0).toUpperCase() + job.tipe.slice(1);
+
+                // Cetak struktur HTML untuk satu Card (Kartu Lowongan)
+                const cardHTML = `
+                    <div class="card job-card mb-3 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="${job.logo}" alt="Logo ${job.perusahaan}" class="company-logo me-3">
+                                <div>
+                                    <h5 class="card-title fw-bold mb-1">${job.posisi} <span class="badge bg-secondary ms-2" style="font-size: 0.6em;">${job.jenis.toUpperCase()}</span></h5>
+                                    <p class="text-muted mb-0"><i class="far fa-building me-1"></i> ${job.perusahaan}</p>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="badge bg-light text-dark border"><i class="fas fa-map-marker-alt me-1"></i> ${job.lokasiLabel}</span>
+                                <span class="badge ${badgeClass} border"><i class="fas ${iconTipe} me-1"></i> ${tipeLabel}</span>
+                                <span class="badge bg-success bg-opacity-10 text-success border border-success"><i class="fas fa-money-bill-wave me-1"></i> ${formatRupiah(job.gaji)} / bulan</span>
+                            </div>
+                            <div class="d-flex justify-content-end gap-2 mt-3 pt-3 border-top">
+                                <a href="http://127.0.0.1:3000/LANDING/detail_lowongan.html?vscode-livepreview=true" class="btn btn-outline-secondary btn-sm px-3">Detail</a>
+                                <button class="btn btn-success btn-sm px-4 btn-lamar">Lamar Sekarang</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Masukkan cardHTML yang baru dicetak ke dalam container (ditumpuk terus ke bawah)
+                container.innerHTML += cardHTML;
+            });
+
+            // Setelah semua card terbuat, tempelkan event klik ke semua tombol "Lamar Sekarang"
+            attachLamarEvents();
+        };
+
+
+        // 4. Fungsi Interaksi Tombol
+        const attachLamarEvents = () => {
+            // Cari semua elemen yang punya class 'btn-lamar'
+            const tombolLamar = document.querySelectorAll('.btn-lamar');
+            
+            // Berikan fungsi klik pada setiap tombol
+            tombolLamar.forEach(tombol => {
+                tombol.addEventListener('click', function() {
+                    const teksAwal = this.innerHTML; // Simpan teks "Lamar Sekarang"
+                    
+                    // Ubah jadi status loading
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+                    this.classList.remove('btn-success');
+                    this.classList.add('btn-secondary');
+                    this.disabled = true; // Nonaktifkan tombol sementara biar gak diklik dobel
+
+                    // Simulasi loading selama 1.5 detik (1500 ms) sebelum munculin alert sukses
+                    setTimeout(() => {
+                        alert("CV dan Portofolio kamu berhasil dikirim ke perusahaan!");
+                        // Kembalikan tombol ke bentuk semula setelah sukses
+                        this.innerHTML = teksAwal;
+                        this.classList.remove('btn-secondary');
+                        this.classList.add('btn-success');
+                        this.disabled = false;
+                    }, 1500);
+                });
+            });
+        };
+
+
+        // 5. Fungsi Logika Pencarian & Filter
+        const terapkanFilter = () => {
+            // Ambil semua nilai (value) yang diketik/dipilih user di form pencarian & filter
+            const searchKeyword = document.getElementById('searchInput').value.toLowerCase(); // teks disamakan jadi huruf kecil semua
+            const filterJenis = document.getElementById('filterJenis').value;
+            const filterLokasi = document.getElementById('filterLokasi').value;
+            
+            // Untuk checkbox, kita harus cari tahu mana saja yang dicentang
+            const checkboxTipe = document.querySelectorAll('.tipe-kerja:checked');
+            // Ubah NodeList checkbox yang dicentang menjadi array biasa berisi value-nya ['remote', 'onsite', dll]
+            const tipeTerpilih = Array.from(checkboxTipe).map(cb => cb.value);
+
+            const minGaji = document.getElementById('filterGajiMin').value;
+            const maxGaji = document.getElementById('filterGajiMax').value;
+
+            // Proses menyaring (filter) data asli (dataLowongan)
+            const hasilFilter = dataLowongan.filter(job => {
+                
+                // Cek apakah posisi ATAU perusahaan mengandung teks yang diketik di pencarian
+                const matchKeyword = job.posisi.toLowerCase().includes(searchKeyword) || 
+                                     job.perusahaan.toLowerCase().includes(searchKeyword);
+                
+                // Cek kriteria jenis & lokasi. Kalau user pilih "semua", maka anggap cocok (true)
+                const matchJenis = filterJenis === 'semua' || job.jenis === filterJenis;
+                const matchLokasi = filterLokasi === 'semua' || job.lokasi === filterLokasi;
+                
+                // Cek kriteria tipe. Kalau tidak ada checkbox yang dicentang (length 0), anggap cocok semua
+                const matchTipe = tipeTerpilih.length === 0 || tipeTerpilih.includes(job.tipe);
+                
+                // Logika Filter Gaji (Cek apakah lebih besar dari min, dan lebih kecil dari max)
+                let matchGajiMin = true;
+                let matchGajiMax = true;
+                if (minGaji) matchGajiMin = job.gaji >= parseInt(minGaji);
+                if (maxGaji) matchGajiMax = job.gaji <= parseInt(maxGaji);
+
+                // Kembalikan 'true' (tampilkan data ini) HANYA JIKA semua kriteria terpenuhi sekaligus (AND logic)
+                return matchKeyword && matchJenis && matchLokasi && matchTipe && matchGajiMin && matchGajiMax;
+            });
+
+            // Tampilkan hasil yang sudah difilter ke layar
+            renderLowongan(hasilFilter);
+        };
+
+
+        // 6. Inisialisasi Pertama Kali (Saat halaman selesai di-load)
+        document.addEventListener("DOMContentLoaded", function() {
+            // Tampilkan semua data dari database saat web pertama kali dibuka
+            renderLowongan(dataLowongan);
+
+            // Mencegah halaman refresh otomatis saat form filter disubmit
+            const formFilter = document.getElementById('form-filter');
+            formFilter.addEventListener('submit', function(e) {
+                e.preventDefault(); 
+                terapkanFilter(); // Jalankan fungsi filter
+                
+                // Tutup otomatis menu panel Offcanvas setelah difilter
+                const filterOffcanvas = document.getElementById('filterOffcanvas');
+                const bsOffcanvas = bootstrap.Offcanvas.getInstance(filterOffcanvas);
+                if(bsOffcanvas) bsOffcanvas.hide();
+            });
+
+            // Jalankan filter ketika tombol pencarian (icon lup) di halaman depan diklik
+            document.getElementById('btnSearch').addEventListener('click', terapkanFilter);
+            
+            // Jalankan filter ketika user sedang mengetik di kolom search dan menekan tombol 'Enter' di keyboard
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    terapkanFilter();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

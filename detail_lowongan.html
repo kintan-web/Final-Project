@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Lowongan PT ABC Teknologi - SkillBridge</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #2563eb;
+            --success-color: #10b981;
+            --light-bg: #f8fafc;
+            --dark-text: #1e293b;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-text);
+        }
+
+        /* Navbar Styling */
+        .navbar-custom {
+            background-color: #ffffff; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #ffc107 !important;
+            display: inline-flex;
+            align-items: center;
+        }
+        .navbar-brand i {
+            color: #ffc107 !important;
+            font-size: 1.4rem;
+        }
+
+        /* Detail Card Styling (Kotak No. 4 di Foto) */
+        .main-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            padding: 2.5rem;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .company-logo-wrapper {
+            width: 80px;
+            height: 80px;
+            background-color: #eff6ff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary-color);
+            font-size: 2.2rem;
+            border: 1px solid #bfdbfe;
+        }
+
+        .job-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.75rem;
+        }
+
+        .company-name {
+            font-weight: 600;
+            color: #475569;
+            font-size: 1.15rem;
+        }
+
+        /* Tag Badge Info */
+        .meta-info-badge {
+            background-color: #f1f5f9;
+            color: #475569;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .salary-badge {
+            background-color: #ecfdf5;
+            color: #065f46;
+            font-weight: 600;
+            border: 1px solid #a7f3d0;
+        }
+
+        /* Judul Sub-Bagian */
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-left: 4px solid var(--secondary-color);
+            padding-left: 10px;
+        }
+
+        .content-text {
+            color: #475569;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        .list-custom {
+            padding-left: 1.25rem;
+        }
+        .list-custom li {
+            margin-bottom: 0.5rem;
+            color: #475569;
+        }
+
+        /* Kotak Batas Waktu / Deadline */
+        .deadline-box {
+            background: #fff5f5;
+            border: 1px solid #fed7d7;
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .deadline-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #e53e3e;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        .deadline-date {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #c53030;
+        }
+
+        /* Tombol Interaksi Moderen */
+        .btn-apply {
+            background-color: var(--success-color);
+            border: none;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            border-radius: 10px;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+        .btn-apply:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .btn-bookmark {
+            background-color: white;
+            border: 2px solid #cbd5e1;
+            color: #64748b;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            border-radius: 10px;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 0.75rem;
+        }
+        .btn-bookmark.active {
+            background-color: #fef3c7;
+            border-color: #f59e0b;
+            color: #d97706;
+        }
+        .btn-bookmark:hover {
+            border-color: #94a3b8;
+            background-color: #f8fafc;
+        }
+
+        /* Toast Popup Alerts */
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1050;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-mortarboard-fill me-2"></i>SkillBridge
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center gap-2">
+                    <li class="nav-item"><a class="nav-link px-3" href="http://127.0.0.1:3000/LANDING/landingpage.html?vscode-livepreview=true">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 active text-primary fw-semibold" href="#">Lowongan</a></li>
+                    <li class="nav-item ms-2">
+                        <span class="navbar-text fw-medium text-dark">
+                            <i class="fa-solid fa-circle-user text-secondary fs-5 me-1"></i> Halo, Andi
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                
+                <div class="main-card">
+                    <div class="row g-4">
+                        
+                        <div class="col-md-8">
+                            <div class="d-flex align-items-start gap-3 mb-4">
+                                <div class="company-logo-wrapper shadow-sm">
+                                    <i class="fa-solid fa-building-office"></i>
+                                </div>
+                                <div>
+                                    <h1 class="job-title mb-1" id="jobTitle">Front-End Developer Intern</h1>
+                                    <div class="company-name mb-3" id="companyName">PT ABC Teknologi</div>
+                                    
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <span class="meta-info-badge"><i class="fa-solid fa-location-dot text-danger"></i> Yogyakarta</span>
+                                        <span class="meta-info-badge"><i class="fa-solid fa-laptop-house text-primary"></i> Remote</span>
+                                        <span class="meta-info-badge salary-badge"><i class="fa-solid fa-wallet"></i> Rp3.000.000 / bulan</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="section-title">Deskripsi</div>
+                            <p class="content-text">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                            </p>
+
+                            <div class="section-title">Persyaratan</div>
+                            <ul class="list-custom">
+                                <li>Menguasai HTML, CSS, JavaScript</li>
+                                <li>Menguasai React JS</li>
+                                <li>Memahami Git</li>
+                                <li>Mampu bekerja dalam tim</li>
+                            </ul>
+
+                            <div class="section-title">Benefit</div>
+                            <ul class="list-custom">
+                                <li>Sertifikat Magang Resmi</li>
+                                <li>Uang Transportasi / Insentif Bulanan</li>
+                                <li>Flexible Working Hours (Waktu Kerja Fleksibel)</li>
+                            </ul>
+                        </div>
+
+                        <div class="col-md-4 border-start">
+                            <div class="ps-md-3 pt-4 pt-md-0">
+                                
+                                <div class="deadline-box shadow-sm">
+                                    <div class="deadline-title">Deadline</div>
+                                    <div class="deadline-date">30 Juni 2026</div>
+                                </div>
+                                <a href="http://127.0.0.1:3000/LANDING/form%20lamaran%20pekerjaan.html?vscode-livepreview=true"
+                                button  class="btn btn-apply" id="applyBtn" onclick="handleApply()">
+                                    Lamar Sekarang
+                                </button>
+                                <a href="#"
+                                button class="btn btn-bookmark" id="bookmarkBtn" onclick="toggleBookmark()">
+                                    <i class="fa-regular fa-bookmark me-2" id="bookmarkIcon"></i><span id="bookmarkText">Simpan</span>
+                                </button>
+
+                <div class="toast-container">
+                <div id="liveToast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMessage">
+                    Aksi berhasil dijalankan!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Fitur 1: Interaksi Tombol Simpan/Bookmark (Mengubah UI dan memunculkan Alert)
+        let isBookmarked = false;
+        function toggleBookmark() {
+            const btn = document.getElementById('bookmarkBtn');
+            const icon = document.getElementById('bookmarkIcon');
+            const text = document.getElementById('bookmarkText');
+            
+            isBookmarked = !isBookmarked;
+            
+            if(isBookmarked) {
+                btn.classList.add('active');
+                icon.className = 'fa-solid fa-bookmark me-2';
+                text.innerText = 'Tersimpan';
+                showToast('Lowongan berhasil disimpan ke bookmark Anda!', 'bg-warning text-dark');
+            } else {
+                btn.classList.remove('active');
+                icon.className = 'fa-regular fa-bookmark me-2';
+                text.innerText = 'Simpan';
+                showToast('Lowongan dihapus dari bookmark.', 'bg-secondary');
+            }
+        }
+
+        // Fitur 2: Interaksi Alur Tombol Lamar Sekarang (Simulasi Pengalihan ke Halaman Form)
+        function handleApply() {
+            const jobTitle = document.getElementById('jobTitle').innerText;
+            showToast('Memproses lamaran Anda untuk posisi ' + jobTitle + '...', 'bg-primary');
+            
+            // Simulasi berpindah ke halaman nomor (5) FORM LAMARAN setelah 1.5 detik
+            setTimeout(() => {
+                alert('Menuju Halaman 5 (FORM LAMARAN) untuk mengisi CV dan Portofolio.');
+                // Catatan: Jika berkas halaman 5 sudah siap, gunakan perintah di bawah ini:
+                window.location.href = "form-lamaran.html"; 
+            }, 1200);
+        }
+
+        // Fungsi Pembantu untuk menampilkan Notifikasi Toast Bootstrap
+        function showToast(message, bgClass) {
+            const toastEl = document.getElementById('liveToast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastEl.className = 'toast align-items-center text-white border-0 ' + bgClass;
+            toastMessage.innerText = message;
+            
+            const toast = new bootstrap.Toast(toastEl);
+            toast.show();
+        }
+    </script>
+</body>
+</html>

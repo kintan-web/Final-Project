@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Mahasiswa - CareerConnect AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background-color: #f8f9fa; }
+        .sidebar {
+            min-height: 100vh;
+            background-color: #1e1e2d;
+            color: #fff;
+        }
+        .sidebar .nav-link {
+            color: #a2a3b7;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+        }
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background-color: #2c2c42;
+            color: #fff;
+        }
+        .stat-card {
+            border-radius: 12px;
+            padding: 20px;
+            color: #fff;
+            text-align: center;
+            min-height: 110px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .stat-card.total { background-color: #6c5ce7; }
+        .stat-card.diterima { background-color: #00b894; }
+        .stat-card.menunggu { background-color: #fdcb6e; color: #2d3436; }
+        .stat-card.ditolak { background-color: #d63031; }
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+<div class="d-flex">
+    <!-- Sidebar -->
+    <div class="sidebar p-3" style="width: 250px;">
+        <h5 class="text-center mb-4">CareerConnect AI</h5>
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a href="#" class="nav-link active"><i class="bi bi-grid me-2"></i> Dashboard</a>
+            </li>
+            <li class="nav-item">
+                <a href="profil.html" class="nav-link"><i class="bi bi-person me-2"></i> Profil</a>
+            </li>
+            <li class="nav-item">
+                <a href="http://127.0.0.1:3000/LANDING/cari_lowongan.html?vscode-livepreview=true" class="nav-link"><i class="bi bi-search me-2"></i> Cari Lowongan</a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link"><i class="bi bi-bookmark me-2"></i> Bookmark</a>
+            </li>
+            
+            <li class="nav-item mt-5">
+                <a href="http://127.0.0.1:3000/LANDING/landingpage.html?vscode-livepreview=true" class="nav-link text-danger"><i class="bi bi-box-arrow-right me-2"></i> Logout</a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-grow-1 p-4">
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="mb-0">Halo, <span id="namaUser">Mahasiswa</span> 👋</h4>
+            <img src="https://i.pravatar.cc/40" class="rounded-circle" alt="avatar">
+        </div>
+
+        <!-- Stat Cards - Data Kosong -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-3 col-6">
+                <div class="stat-card total">
+                    <h6>Total Lamaran</h6>
+                    <h3 id="totalLamaran">0</h3>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card diterima">
+                    <h6>Diterima</h6>
+                    <h3 id="diterima">0</h3>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card menunggu">
+                    <h6>Menunggu</h6>
+                    <h3 id="menunggu">0</h3>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card ditolak">
+                    <h6>Ditolak</h6>
+                    <h3 id="ditolak">0</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart - Data Kosong -->
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="card-title mb-3">Grafik Lamaran</h6>
+                <div id="chartEmptyState" class="empty-state">
+                    <i class="bi bi-bar-chart-line" style="font-size: 48px;"></i>
+                    <p class="mt-2 mb-0">Belum ada data lamaran</p>
+                    <small>Mulai melamar pekerjaan untuk melihat grafik</small>
+                </div>
+                <canvas id="lamaranChart" height="100" style="display: none;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Data kosong - nanti diganti dari API/Backend
+    const dataKosong = {
+        labels: [],
+        data: []
+    };
+
+    // Cek kalau data kosong, tampilkan empty state
+    if (dataKosong.data.length === 0) {
+        document.getElementById('chartEmptyState').style.display = 'block';
+    } else {
+        document.getElementById('chartEmptyState').style.display = 'none';
+        document.getElementById('lamaranChart').style.display = 'block';
+        
+        const ctx = document.getElementById('lamaranChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: dataKosong.labels,
+                datasets: [{
+                    label: 'Jumlah Lamaran',
+                    data: dataKosong.data,
+                    borderColor: '#6c5ce7',
+                    backgroundColor: 'rgba(108, 92, 231, 0.2)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    }
+
+    // Fungsi buat update data nanti
+    function updateDashboard(data) {
+        document.getElementById('totalLamaran').innerText = data.total || 0;
+        document.getElementById('diterima').innerText = data.diterima || 0;
+        document.getElementById('menunggu').innerText = data.menunggu || 0;
+        document.getElementById('ditolak').innerText = data.ditolak || 0;
+    }
+</script>
+</body>
+</html>
